@@ -1,16 +1,16 @@
 {
   "reports": [
     {
-      "id": "chzzk-merge-log-임재천-2026-11-20261129-195820.json",
+      "id": "chzzk-merge-log-임재천-2026-11-20261130-110724.json",
       "channelName": "임재천",
       "label": "2026-11",
       "title": "임재천 2026-11",
       "subtitle": "2026-11-01 ~ 2026-11-30",
-      "generatedAt": "2026-11-29T19:58:20",
-      "videoCount": 14,
-      "messageCount": 49569,
-      "reportFile": "./data/reports/report-2026-11-20261129195820-8897452d.json",
-      "wordSearchFile": "./data/word-search/search-2026-11-20261129195820-8897452d.json"
+      "generatedAt": "2026-11-30T11:07:24",
+      "videoCount": 17,
+      "messageCount": 52130,
+      "reportFile": "./data/reports/report-2026-11-20261130110724-8897452d.json",
+      "wordSearchFile": "./data/word-search/search-2026-11-20261130110724-8897452d.json"
     },
     {
       "id": "chzzk-merge-log-임재천-2026-10-20261106-170840.json",
@@ -117,68 +117,30 @@
   ],
   "summaryOverview": {
     "referenceStartDate": "2026-03-27",
-    "videoCount": 156,
-    "messageCount": 660367,
+    "videoCount": 159,
+    "messageCount": 662928,
     "chatSamples": [
       {
         "segments": [
           {
-            "type": "text",
-            "text": "쟈쟈쟈"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "text",
-            "text": "[방송확인] 방송 인식이 되었습니다. 📣"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "text",
-            "text": "재하"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
             "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
+            "code": "d_111",
+            "url": "https://ssl.pstatic.net/static/nng/glive/icon/c_39.png"
           },
           {
             "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png?type=f60_60"
+            "code": "d_111",
+            "url": "https://ssl.pstatic.net/static/nng/glive/icon/c_39.png"
           },
           {
             "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png?type=f60_60"
+            "code": "d_111",
+            "url": "https://ssl.pstatic.net/static/nng/glive/icon/c_39.png"
           },
           {
             "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png?type=f60_60"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png?type=f60_60"
+            "code": "d_111",
+            "url": "https://ssl.pstatic.net/static/nng/glive/icon/c_39.png"
           }
         ]
       },
@@ -186,15 +148,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "그거하자ㅈ그거"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "text",
-            "text": "곤듀 촉슈 할수있어??"
+            "text": "으어어"
           }
         ]
       },
@@ -228,31 +182,6 @@
             "type": "emote",
             "code": "zcHi",
             "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
           }
         ]
       },
@@ -260,31 +189,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "허리 괜찮으려나"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "d_41",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_01.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_41",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_01.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_41",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_01.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_41",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_01.gif"
+            "text": "ㅋㅋㅋㅋㅋㅋ"
           }
         ]
       },
@@ -292,7 +197,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "안녕하세요 그거하신대서 구경왔습니다"
+            "text": "방제변경하고"
           }
         ]
       },
@@ -300,16 +205,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "쟈쟈쟈쟈쟈쟈"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
+            "text": "방종해서"
           }
         ]
       },
@@ -317,21 +213,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "쟈쟈쟈쟈"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "d_59",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_59",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
+            "text": "저건감"
           }
         ]
       },
@@ -339,46 +221,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "재하재하"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcZccheer2",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
+            "text": "올라왔어 지금"
           }
         ]
       },
@@ -386,7 +229,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "쟈쟈"
+            "text": "올라와써잉"
           }
         ]
       },
@@ -394,55 +237,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "재하재하~!"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          },
-          {
-            "type": "emote",
-            "code": "zcHi",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "d_59",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_59",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_59",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
+            "text": "눈사람에 한표"
           }
         ]
       },
@@ -450,26 +245,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "재하 안녕하십니까, 충성 임재천님 자대온 지 3일인 이병입니다. 오늘 하루…"
-          },
-          {
-            "type": "emote",
-            "code": "d_91",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/c_19.png"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "d_45",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_05.gif"
-          },
-          {
-            "type": "emote",
-            "code": "d_45",
-            "url": "https://ssl.pstatic.net/static/nng/glive/icon/b_05.gif"
+            "text": "네에"
           }
         ]
       },
@@ -477,7 +253,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "여어"
+            "text": "뒤로가면 괜찮은거같은디"
           }
         ]
       },
@@ -485,7 +261,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "곤듀 오늘 마사지 방송이라해서 헐레벌떡 뛰어옴"
+            "text": "ㅇㅇ"
           }
         ]
       },
@@ -493,7 +269,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "아냐세요"
+            "text": "하이라이트만 끊으면 되니까"
           }
         ]
       },
@@ -501,15 +277,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "재하아아앙"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "text",
-            "text": "일어난지 얼마나 되셨나요"
+            "text": "뒤로가면 곤듀가 더 커용"
           }
         ]
       },
@@ -517,47 +285,23 @@
         "segments": [
           {
             "type": "emote",
-            "code": "zcLol",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcLol_1776577642316.gif?type=f60_60"
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
           },
           {
             "type": "emote",
-            "code": "zcLol",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcLol_1776577642316.gif?type=f60_60"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
           },
           {
             "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
           },
           {
             "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
-          },
-          {
-            "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
           }
         ]
       },
@@ -565,7 +309,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "다른건몰라도 그거 구경은 해야지.."
+            "text": "다시들으니깐 곤듀가 한음한음 음정맞추려고하는게 들리네"
           }
         ]
       },
@@ -573,7 +317,26 @@
         "segments": [
           {
             "type": "text",
-            "text": "그런가?"
+            "text": "다시 들어도 좋구나"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "emote",
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
+          },
+          {
+            "type": "emote",
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
+          },
+          {
+            "type": "emote",
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
           }
         ]
       },
@@ -581,7 +344,117 @@
         "segments": [
           {
             "type": "text",
-            "text": "아 오늘 촉슈였구나"
+            "text": "휴뱅공지인줄알았는데 뱅온인가"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "비브라토 잘들어간다"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "좋은데요"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "ㅋㅋㅋㅋㅋㅋㅋ"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "ㅋㅋㅋㅋㅋ"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "고것은 라이브의 묘미"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "음이탈도 한번도 없구 좋은데요"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "클림끝날시점에서 클립따면되용"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "넹넹"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "emote",
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
+          },
+          {
+            "type": "emote",
+            "code": "zcCheer",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "클립제출설명 한번더 체크할까용??"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "클립 풀버전아니어도 되낭"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "봤는데 뭐 더 딱히 건드려야하는건"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "없는거같긴해"
           }
         ]
       },
@@ -597,7 +470,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "곤듀 허리 걱정된다"
+            "text": "쟈쟈~~"
           }
         ]
       },
@@ -605,7 +478,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "ㅔㅔ"
+            "text": "클립 길이가 꽤 나올거라"
           }
         ]
       },
@@ -613,7 +486,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "오늘 촉슈?? 몸 괜찮아??"
+            "text": "일반 1분 치트키는 2분요"
           }
         ]
       },
@@ -621,7 +494,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "썰이다 썰~"
+            "text": "2분이 최대"
           }
         ]
       },
@@ -629,15 +502,7 @@
         "segments": [
           {
             "type": "text",
-            "text": "ㅠㅠ"
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "type": "text",
-            "text": "ㅜㅡㅜ"
+            "text": "40년"
           }
         ]
       },
@@ -645,18 +510,31 @@
         "segments": [
           {
             "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif?type=f60_60"
+            "code": "zcIz",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcIz_1776577662396.png"
           },
           {
             "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif?type=f60_60"
+            "code": "zcNa",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcNa_1776577669134.png"
           },
           {
             "type": "emote",
-            "code": "zcPush",
-            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif?type=f60_60"
+            "code": "zcClap",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcClap_1775980555773.gif"
+          },
+          {
+            "type": "emote",
+            "code": "zcClap",
+            "url": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcClap_1775980555773.gif"
+          }
+        ]
+      },
+      {
+        "segments": [
+          {
+            "type": "text",
+            "text": "우리도 신청해본적이 없어가.."
           }
         ]
       }
@@ -681,7 +559,7 @@
     "callTerms": [
       {
         "label": "곤듀",
-        "count": 20126
+        "count": 20309
       },
       {
         "label": "재천",
@@ -690,8 +568,8 @@
     ],
     "topChatter": {
       "anonymousAlias": "재빠른파도재첩",
-      "count": 32311,
-      "ratio": 4.892885319829731
+      "count": 32503,
+      "ratio": 4.9029457195954915
     }
   },
   "brandAssets": {
