@@ -1,7 +1,7 @@
 {
   "title": "더 많이 더 적게",
   "subtitle": "전체 월간 로그 채팅 단어 게임",
-  "issueLabel": "2026.03 + 2026.04 + 2026.05 + 2026.06 + 2026.07 + 2026.08 + 2026.09 + 2026.10 + 2026.11",
+  "issueLabel": "2026.03 + 2026.04 + 2026.05 + 2026.06 + 2026.07 + 2026.08 + 2026.09 + 2026.10 + 2026.11 + 2026.12",
   "sourceIssues": [
     "2026.03",
     "2026.04",
@@ -11,15 +11,16 @@
     "2026.08",
     "2026.09",
     "2026.10",
-    "2026.11"
+    "2026.11",
+    "2026.12"
   ],
   "items": [
     {
       "id": "곤듀",
       "displayToken": "곤듀",
       "tokenTitle": "곤듀+곤듀가+곤듀를+곤듀님",
-      "count": 20309,
-      "ratio": 2.3578980121163147,
+      "count": 20423,
+      "ratio": 2.3590005405730077,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -56,6 +57,10 @@
         {
           "label": "2026.11",
           "count": 2034
+        },
+        {
+          "label": "2026.12",
+          "count": 114
         }
       ],
       "mediaUrl": "./assets/game/token-eed069b36fb6.png",
@@ -66,8 +71,8 @@
       "id": "임재천",
       "displayToken": "임재천",
       "tokenTitle": "임재천+임재천님+재천+재천님+재천이",
-      "count": 3495,
-      "ratio": 0.40577347739162545,
+      "count": 3515,
+      "ratio": 0.40600729080517656,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -104,6 +109,10 @@
         {
           "label": "2026.11",
           "count": 223
+        },
+        {
+          "label": "2026.12",
+          "count": 20
         }
       ],
       "mediaUrl": "./assets/game/token-78691ba309ff.jpg",
@@ -114,8 +123,8 @@
       "id": "재하",
       "displayToken": "재하",
       "tokenTitle": "재하+재하재하+쟈쟈",
-      "count": 4936,
-      "ratio": 0.5730752172832798,
+      "count": 4964,
+      "ratio": 0.573377010400255,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -152,6 +161,10 @@
         {
           "label": "2026.11",
           "count": 477
+        },
+        {
+          "label": "2026.12",
+          "count": 28
         }
       ],
       "mediaUrl": "./assets/game/token-ff4f49796202.mp4",
@@ -162,8 +175,8 @@
       "id": "ㅔㅔ",
       "displayToken": "ㅔㅔ",
       "tokenTitle": "ㅔㅔ",
-      "count": 3501,
-      "ratio": 0.40647008421976555,
+      "count": 3534,
+      "ratio": 0.4082019248095288,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -200,6 +213,10 @@
         {
           "label": "2026.11",
           "count": 274
+        },
+        {
+          "label": "2026.12",
+          "count": 33
         }
       ],
       "mediaUrl": "./assets/game/token-7f787d863c18.png",
@@ -210,8 +227,8 @@
       "id": "재바",
       "displayToken": "재바",
       "tokenTitle": "재바+재바재바",
-      "count": 1957,
-      "ratio": 0.22720992711170557,
+      "count": 1970,
+      "ratio": 0.22754889413547594,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -248,6 +265,10 @@
         {
           "label": "2026.11",
           "count": 146
+        },
+        {
+          "label": "2026.12",
+          "count": 13
         }
       ],
       "mediaUrl": "./assets/game/token-90bf7388f5e3.mp4",
@@ -259,7 +280,7 @@
       "displayToken": "ㅇㅉㄴㅇ",
       "tokenTitle": "ㅇㅉㄴㅇ+이짜나요",
       "count": 837,
-      "ratio": 0.09717665252554807,
+      "ratio": 0.0966794032443621,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -306,8 +327,8 @@
       "id": "재첩",
       "displayToken": "재첩",
       "tokenTitle": "재첩+재첩이+재첩이들+재첩단+재첩국",
-      "count": 3222,
-      "ratio": 0.37407786671124954,
+      "count": 3239,
+      "ratio": 0.3741273442156378,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -344,6 +365,10 @@
         {
           "label": "2026.11",
           "count": 260
+        },
+        {
+          "label": "2026.12",
+          "count": 17
         }
       ],
       "mediaUrl": "./assets/game/token-2175f7c8be53.jpg",
@@ -355,7 +380,7 @@
       "displayToken": "구독",
       "tokenTitle": "구독+구독권",
       "count": 802,
-      "ratio": 0.09311311269473063,
+      "ratio": 0.09263665639423943,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -403,7 +428,7 @@
       "displayToken": "155",
       "tokenTitle": "155+155cm",
       "count": 618,
-      "ratio": 0.07175050329843333,
+      "ratio": 0.07138335866788026,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -451,7 +476,7 @@
       "displayToken": "나한테 미안하다",
       "tokenTitle": "나한테 미안하다+나한테+미안하다",
       "count": 533,
-      "ratio": 0.06188190656644816,
+      "ratio": 0.061565259174725204,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -499,7 +524,7 @@
       "displayToken": "재천냥이",
       "tokenTitle": "재천냥이+재천냥",
       "count": 783,
-      "ratio": 0.09090719107228688,
+      "ratio": 0.09044202238988713,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -547,7 +572,7 @@
       "displayToken": "ㄱㅇㅇ",
       "tokenTitle": "ㄱㅇㅇ",
       "count": 1132,
-      "ratio": 0.13142648824243777,
+      "ratio": 0.13075398383825318,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -595,7 +620,7 @@
       "displayToken": "습박",
       "tokenTitle": "습박",
       "count": 367,
-      "ratio": 0.042609117654571246,
+      "ratio": 0.042391088399857696,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -636,14 +661,14 @@
       ],
       "mediaUrl": "./assets/game/token-2c2a62abf701.gif",
       "mediaKind": "image",
-      "rank": 102
+      "rank": 103
     },
     {
       "id": "ㄹㅇㅋㅋ",
       "displayToken": "ㄹㅇㅋㅋ",
       "tokenTitle": "ㄹㅇㅋㅋ",
-      "count": 856,
-      "ratio": 0.09938257414799181,
+      "count": 857,
+      "ratio": 0.09898954430157506,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -680,6 +705,10 @@
         {
           "label": "2026.11",
           "count": 44
+        },
+        {
+          "label": "2026.12",
+          "count": 1
         }
       ],
       "mediaUrl": "./assets/game/token-fba65742b94f.jpg",
@@ -691,7 +720,7 @@
       "displayToken": "리액션",
       "tokenTitle": "리액션",
       "count": 340,
-      "ratio": 0.03947438692794067,
+      "ratio": 0.03927239797262021,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -739,7 +768,7 @@
       "displayToken": "스트리머",
       "tokenTitle": "스트리머",
       "count": 361,
-      "ratio": 0.04191251082643112,
+      "ratio": 0.041698046082693806,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -787,7 +816,7 @@
       "displayToken": "치즈",
       "tokenTitle": "치즈",
       "count": 470,
-      "ratio": 0.0545675348709768,
+      "ratio": 0.05428831484450441,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -835,7 +864,7 @@
       "displayToken": "디진다",
       "tokenTitle": "디진다",
       "count": 164,
-      "ratio": 0.019040586635830203,
+      "ratio": 0.018943156669146217,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -860,14 +889,14 @@
       ],
       "mediaUrl": "./assets/game/token-4293063cc6bc.png",
       "mediaKind": "image",
-      "rank": 407
+      "rank": 412
     },
     {
       "id": "ㄹㅇ이가",
       "displayToken": "ㄹㅇ이가",
       "tokenTitle": "ㄹㅇ이가",
-      "count": 194,
-      "ratio": 0.02252362077653085,
+      "count": 195,
+      "ratio": 0.022523875307826298,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -904,18 +933,22 @@
         {
           "label": "2026.11",
           "count": 5
+        },
+        {
+          "label": "2026.12",
+          "count": 1
         }
       ],
       "mediaUrl": "./assets/game/token-cc886012f52f.png",
       "mediaKind": "image",
-      "rank": 306
+      "rank": 305
     },
     {
       "id": "방종뽀뽀",
       "displayToken": "방종뽀뽀",
       "tokenTitle": "방종뽀뽀",
       "count": 209,
-      "ratio": 0.024265137846881175,
+      "ratio": 0.024140974047875362,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -952,14 +985,14 @@
       ],
       "mediaUrl": "./assets/game/token-1143f4e4c378.mp4",
       "mediaKind": "video",
-      "rank": 280
+      "rank": 282
     },
     {
       "id": "촉슈",
       "displayToken": "촉슈",
       "tokenTitle": "촉슈+촉각슈트",
       "count": 524,
-      "ratio": 0.060836996324237974,
+      "ratio": 0.06052569569897938,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1000,14 +1033,14 @@
       ],
       "mediaUrl": "./assets/game/token-b13db8b45937.jpg",
       "mediaKind": "image",
-      "rank": 42
+      "rank": 43
     },
     {
       "id": "명조",
       "displayToken": "명조",
       "tokenTitle": "명조+띵조",
-      "count": 480,
-      "ratio": 0.05572854625121035,
+      "count": 485,
+      "ratio": 0.056020920637414116,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1044,18 +1077,22 @@
         {
           "label": "2026.11",
           "count": 15
+        },
+        {
+          "label": "2026.12",
+          "count": 5
         }
       ],
       "mediaUrl": "./assets/game/token-16908117d468.jpeg",
       "mediaKind": "image",
-      "rank": 53
+      "rank": 52
     },
     {
       "id": "붕스",
       "displayToken": "붕스",
       "tokenTitle": "붕스+붕괴",
       "count": 271,
-      "ratio": 0.03146340840432918,
+      "ratio": 0.03130241132523552,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1096,14 +1133,14 @@
       ],
       "mediaUrl": "./assets/game/token-06db2f73645b.png",
       "mediaKind": "image",
-      "rank": 163
+      "rank": 168
     },
     {
       "id": "어흐",
       "displayToken": "어흐",
       "tokenTitle": "어흐+어흐어흐",
-      "count": 1228,
-      "ratio": 0.14257219749267983,
+      "count": 1231,
+      "ratio": 0.14218918207145728,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1140,6 +1177,10 @@
         {
           "label": "2026.11",
           "count": 91
+        },
+        {
+          "label": "2026.12",
+          "count": 3
         }
       ],
       "mediaUrl": "./assets/game/token-eca056f3defc.png",
@@ -1150,8 +1191,8 @@
       "id": "노래",
       "displayToken": "노래",
       "tokenTitle": "노래",
-      "count": 1058,
-      "ratio": 0.12283500402870949,
+      "count": 1072,
+      "ratio": 0.12382356066661429,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1188,6 +1229,10 @@
         {
           "label": "2026.11",
           "count": 118
+        },
+        {
+          "label": "2026.12",
+          "count": 14
         }
       ],
       "mediaUrl": "./assets/game/token-6485b5ca4d98.mp4",
@@ -1199,7 +1244,7 @@
       "displayToken": "치지직",
       "tokenTitle": "치지직",
       "count": 709,
-      "ratio": 0.08231570685855863,
+      "ratio": 0.0818945004781992,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1247,7 +1292,7 @@
       "displayToken": "영도",
       "tokenTitle": "영도",
       "count": 263,
-      "ratio": 0.030534599300142337,
+      "ratio": 0.030378354902350337,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1288,14 +1333,14 @@
       ],
       "mediaUrl": "./assets/game/token-d666fba29e98.png",
       "mediaKind": "image",
-      "rank": 177
+      "rank": 178
     },
     {
       "id": "카페",
       "displayToken": "카페",
       "tokenTitle": "카페",
-      "count": 420,
-      "ratio": 0.04876247796980906,
+      "count": 422,
+      "ratio": 0.048743976307193314,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1332,6 +1377,10 @@
         {
           "label": "2026.11",
           "count": 29
+        },
+        {
+          "label": "2026.12",
+          "count": 2
         }
       ],
       "mediaUrl": "./assets/game/token-a7e2a6e998f2.png",
@@ -1343,7 +1392,7 @@
       "displayToken": "애교",
       "tokenTitle": "애교",
       "count": 419,
-      "ratio": 0.04864637683178571,
+      "ratio": 0.04839745514861137,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1391,7 +1440,7 @@
       "displayToken": "분내",
       "tokenTitle": "분내",
       "count": 173,
-      "ratio": 0.0200854968780404,
+      "ratio": 0.01998272014489205,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1428,14 +1477,14 @@
       ],
       "mediaUrl": "./assets/game/token-87fb62229005.png",
       "mediaKind": "image",
-      "rank": 375
+      "rank": 379
     },
     {
       "id": "도파민",
       "displayToken": "도파민",
       "tokenTitle": "도파민",
       "count": 406,
-      "ratio": 0.047137062037482094,
+      "ratio": 0.04689586346142296,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1476,14 +1525,14 @@
       ],
       "mediaUrl": "./assets/game/token-5e1597416bb4.png",
       "mediaKind": "image",
-      "rank": 85
+      "rank": 87
     },
     {
       "id": "굿즈",
       "displayToken": "굿즈",
       "tokenTitle": "굿즈",
-      "count": 236,
-      "ratio": 0.027399868573511756,
+      "count": 238,
+      "ratio": 0.027490678580834146,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1520,18 +1569,22 @@
         {
           "label": "2026.11",
           "count": 48
+        },
+        {
+          "label": "2026.12",
+          "count": 2
         }
       ],
       "mediaUrl": "./assets/game/token-6736012a849c.png",
       "mediaKind": "image",
-      "rank": 220
+      "rank": 218
     },
     {
       "id": "뚱녀",
       "displayToken": "뚱녀",
       "tokenTitle": "뚱녀",
-      "count": 288,
-      "ratio": 0.033437127750726214,
+      "count": 290,
+      "ratio": 0.033497045329587825,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1568,6 +1621,10 @@
         {
           "label": "2026.11",
           "count": 15
+        },
+        {
+          "label": "2026.12",
+          "count": 2
         }
       ],
       "mediaUrl": "./assets/game/token-ca3c5a6ae3e3.png",
@@ -1579,7 +1636,7 @@
       "displayToken": "매도",
       "tokenTitle": "매도",
       "count": 141,
-      "ratio": 0.016370260461293043,
+      "ratio": 0.016286494453351324,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1620,14 +1677,14 @@
       ],
       "mediaUrl": "./assets/game/token-6938b3cc6798.mp4",
       "mediaKind": "video",
-      "rank": 500
+      "rank": 501
     },
     {
       "id": "드가자",
       "displayToken": "드가자",
       "tokenTitle": "드가자",
-      "count": 258,
-      "ratio": 0.029954093610025562,
+      "count": 259,
+      "ratio": 0.029916326690907748,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1664,6 +1721,10 @@
         {
           "label": "2026.11",
           "count": 27
+        },
+        {
+          "label": "2026.12",
+          "count": 1
         }
       ],
       "mediaUrl": "./assets/game/token-f62ba17d74bd.gif",
@@ -1675,7 +1736,7 @@
       "displayToken": "퍼리",
       "tokenTitle": "퍼리",
       "count": 224,
-      "ratio": 0.026006654917231496,
+      "ratio": 0.02587357984078508,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1712,14 +1773,14 @@
       ],
       "mediaUrl": "./assets/game/token-b04a30e3c341.png",
       "mediaKind": "image",
-      "rank": 246
+      "rank": 248
     },
     {
       "id": "비키니",
       "displayToken": "비키니",
       "tokenTitle": "비키니",
       "count": 238,
-      "ratio": 0.027632070849558467,
+      "ratio": 0.027490678580834146,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1756,14 +1817,14 @@
       ],
       "mediaUrl": "./assets/game/token-848e797df076.jpg",
       "mediaKind": "image",
-      "rank": 215
+      "rank": 220
     },
     {
       "id": "쇼츠",
       "displayToken": "쇼츠",
       "tokenTitle": "쇼츠+숏츠",
       "count": 177,
-      "ratio": 0.02054990143013382,
+      "ratio": 0.020444748356334638,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1804,14 +1865,14 @@
       ],
       "mediaUrl": "./assets/game/token-7846459667a7.png",
       "mediaKind": "image",
-      "rank": 361
+      "rank": 363
     },
     {
       "id": "풀돌",
       "displayToken": "풀돌",
       "tokenTitle": "풀돌",
       "count": 104,
-      "ratio": 0.01207451835442891,
+      "ratio": 0.012012733497507358,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1844,14 +1905,14 @@
       ],
       "mediaUrl": "./assets/game/token-f0dd2134c477.png",
       "mediaKind": "image",
-      "rank": 750
+      "rank": 752
     },
     {
       "id": "마크",
       "displayToken": "마크",
       "tokenTitle": "마크",
-      "count": 146,
-      "ratio": 0.016950766151409818,
+      "count": 147,
+      "ratio": 0.01697953677051521,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1888,18 +1949,22 @@
         {
           "label": "2026.11",
           "count": 4
+        },
+        {
+          "label": "2026.12",
+          "count": 1
         }
       ],
       "mediaUrl": "./assets/game/token-820ac81e616a.png",
       "mediaKind": "image",
-      "rank": 473
+      "rank": 471
     },
     {
       "id": "사투리",
       "displayToken": "사투리",
       "tokenTitle": "사투리",
       "count": 462,
-      "ratio": 0.05363872576678996,
+      "ratio": 0.05336425842161922,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1946,8 +2011,8 @@
       "id": "부산",
       "displayToken": "부산",
       "tokenTitle": "부산",
-      "count": 442,
-      "ratio": 0.051316703006322864,
+      "count": 443,
+      "ratio": 0.05116962441726691,
       "monthBreakdown": [
         {
           "label": "2026.03",
@@ -1984,6 +2049,10 @@
         {
           "label": "2026.11",
           "count": 21
+        },
+        {
+          "label": "2026.12",
+          "count": 1
         }
       ],
       "mediaUrl": "./assets/game/token-d95a34cac990.jpg",
