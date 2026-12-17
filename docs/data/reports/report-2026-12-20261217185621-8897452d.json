@@ -1,17 +1,17 @@
 {
-  "id": "chzzk-merge-log-임재천-2026-12-20261216-075400.json",
+  "id": "chzzk-merge-log-임재천-2026-12-20261217-185621.json",
   "label": "2026-12",
   "title": "임재천 2026-12 채팅 리포트",
-  "subtitle": "2026-12-01 ~ 2026-12-16",
+  "subtitle": "2026-12-01 ~ 2026-12-18",
   "bucketMinutes": 2,
   "overview": {
-    "videoCount": 10,
-    "messageCount": 39392
+    "videoCount": 11,
+    "messageCount": 41169
   },
   "summaryStory": {
     "issueLabel": "2026.12",
     "referenceStartDate": "2026-03-27",
-    "broadcastDayCount": 8,
+    "broadcastDayCount": 9,
     "broadcastDays": [
       "2026-12-01",
       "2026-12-03",
@@ -20,24 +20,25 @@
       "2026-12-11",
       "2026-12-14",
       "2026-12-15",
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-18"
     ],
-    "videoCount": 10,
-    "messageCount": 39392,
+    "videoCount": 11,
+    "messageCount": 41169,
     "callTerms": [
       {
         "label": "곤듀",
-        "count": 1314
+        "count": 1376
       },
       {
         "label": "재천",
-        "count": 39
+        "count": 41
       }
     ],
     "topChatter": {
-      "anonymousAlias": "차분한씨앗재첩",
-      "count": 4398,
-      "ratio": 11.164703493095045
+      "anonymousAlias": "맑은물결재첩",
+      "count": 4515,
+      "ratio": 10.96698972527873
     }
   },
   "topWords": [
@@ -45,80 +46,88 @@
       "token": "곤듀",
       "displayToken": "곤듀",
       "tokenTitle": "곤듀",
-      "count": 1314,
-      "ratio": 2.54306173795239,
+      "count": 1376,
+      "ratio": 2.56348156566127,
       "imageUrl": ""
     },
     {
       "token": "재하",
       "displayToken": "재하",
       "tokenTitle": "재하+재하재하+쟈쟈",
-      "count": 265,
-      "ratio": 0.5128701374104896,
+      "count": 294,
+      "ratio": 0.5477206252212307,
       "imageUrl": ""
     },
     {
       "token": "재첩",
       "displayToken": "재첩",
       "tokenTitle": "재첩+재첩이+재첩이들+재첩단+재첩국",
-      "count": 256,
-      "ratio": 0.49545190632862396,
+      "count": 266,
+      "ratio": 0.4955567561525421,
       "imageUrl": ""
     },
     {
       "token": "ㅔㅔ",
       "displayToken": "ㅔㅔ",
       "tokenTitle": "ㅔㅔ",
-      "count": 231,
-      "ratio": 0.44706793110121923,
+      "count": 244,
+      "ratio": 0.45457085902714384,
       "imageUrl": ""
     },
     {
       "token": "건듀",
       "displayToken": "건듀",
       "tokenTitle": "건듀",
-      "count": 177,
-      "ratio": 0.34255854461002516,
+      "count": 179,
+      "ratio": 0.33347616297483096,
       "imageUrl": ""
     },
     {
       "token": "임재천",
       "displayToken": "임재천",
       "tokenTitle": "임재천+임재천님+재천+재천님+재천이",
-      "count": 155,
-      "ratio": 0.299980646409909,
+      "count": 164,
+      "ratio": 0.30553123311660485,
       "imageUrl": ""
     },
     {
       "token": "어흐",
       "displayToken": "어흐",
       "tokenTitle": "어흐",
-      "count": 153,
-      "ratio": 0.2961099283917167,
+      "count": 157,
+      "ratio": 0.2924902658494327,
       "imageUrl": ""
     },
     {
       "token": "재바",
       "displayToken": "재바",
       "tokenTitle": "재바+재바재바",
-      "count": 120,
-      "ratio": 0.23224308109154249,
+      "count": 122,
+      "ratio": 0.22728542951357192,
       "imageUrl": ""
     },
     {
       "token": "아무래도",
       "displayToken": "아무래도",
       "tokenTitle": "아무래도",
-      "count": 93,
-      "ratio": 0.17998838784594542,
+      "count": 94,
+      "ratio": 0.17512156044488328,
       "imageUrl": ""
     },
     {
       "token": "어우",
       "displayToken": "어우",
       "tokenTitle": "어우",
-      "count": 74,
-      "ratio": 0.14321656667311788,
+      "count": 75,
+      "ratio": 0.13972464929113027,
+      "imageUrl": ""
+    },
+    {
+      "token": "아하",
+      "displayToken": "아하",
+      "tokenTitle": "아하",
+      "count": 71,
+      "ratio": 0.13227266799560333,
       "imageUrl": ""
     },
     {
@@ -126,15 +135,7 @@
       "displayToken": "배터리",
       "tokenTitle": "배터리",
       "count": 70,
-      "ratio": 0.1354751306367331,
-      "imageUrl": ""
-    },
-    {
-      "token": "아하",
-      "displayToken": "아하",
-      "tokenTitle": "아하",
-      "count": 70,
-      "ratio": 0.1354751306367331,
+      "ratio": 0.1304096726717216,
       "imageUrl": ""
     },
     {
@@ -142,23 +143,31 @@
       "displayToken": "짱구",
       "tokenTitle": "짱구",
       "count": 69,
-      "ratio": 0.13353977162763692,
-      "imageUrl": ""
-    },
-    {
-      "token": "아이고",
-      "displayToken": "아이고",
-      "tokenTitle": "아이고",
-      "count": 64,
-      "ratio": 0.12386297658215598,
+      "ratio": 0.12854667734783987,
       "imageUrl": ""
     },
     {
       "token": "좋다",
       "displayToken": "좋다",
       "tokenTitle": "좋다",
-      "count": 61,
-      "ratio": 0.11805689955486742,
+      "count": 66,
+      "ratio": 0.12295769137619465,
+      "imageUrl": ""
+    },
+    {
+      "token": "아이고",
+      "displayToken": "아이고",
+      "tokenTitle": "아이고",
+      "count": 65,
+      "ratio": 0.1210946960523129,
+      "imageUrl": ""
+    },
+    {
+      "token": "우곤",
+      "displayToken": "우곤",
+      "tokenTitle": "우곤",
+      "count": 62,
+      "ratio": 0.11550571008066769,
       "imageUrl": ""
     },
     {
@@ -166,7 +175,7 @@
       "displayToken": "눈나",
       "tokenTitle": "눈나",
       "count": 59,
-      "ratio": 0.11418618153667505,
+      "ratio": 0.10991672410902249,
       "imageUrl": ""
     },
     {
@@ -174,7 +183,7 @@
       "displayToken": "노래",
       "tokenTitle": "노래",
       "count": 57,
-      "ratio": 0.11031546351848266,
+      "ratio": 0.10619073346125901,
       "imageUrl": ""
     },
     {
@@ -182,23 +191,15 @@
       "displayToken": "네네",
       "tokenTitle": "네네",
       "count": 56,
-      "ratio": 0.1083801045093865,
+      "ratio": 0.10432773813737728,
       "imageUrl": ""
     },
     {
-      "token": "소리",
-      "displayToken": "소리",
-      "tokenTitle": "소리",
-      "count": 52,
-      "ratio": 0.10063866847300175,
-      "imageUrl": ""
-    },
-    {
-      "token": "우곤",
-      "displayToken": "우곤",
-      "tokenTitle": "우곤",
-      "count": 51,
-      "ratio": 0.09870330946390556,
+      "token": "스콘",
+      "displayToken": "스콘",
+      "tokenTitle": "스콘",
+      "count": 54,
+      "ratio": 0.1006017474896138,
       "imageUrl": ""
     }
   ],
@@ -207,136 +208,136 @@
       "token": "zcCheer",
       "displayToken": "zcCheer",
       "tokenTitle": "zcCheer",
-      "count": 6058,
-      "ratio": 27.09,
+      "count": 6062,
+      "ratio": 26.0,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901826362.gif"
     },
     {
       "token": "zcClap",
       "displayToken": "zcClap",
       "tokenTitle": "zcClap",
-      "count": 3433,
-      "ratio": 15.35,
+      "count": 3843,
+      "ratio": 16.49,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcClap_1775980555773.gif"
     },
     {
       "token": "zcLol",
       "displayToken": "zcLol",
       "tokenTitle": "zcLol",
-      "count": 2068,
-      "ratio": 9.25,
+      "count": 2142,
+      "ratio": 9.19,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcLol_1776577642316.gif"
     },
     {
       "token": "zcZccheer2",
       "displayToken": "zcZccheer2",
       "tokenTitle": "zcZccheer2",
-      "count": 1754,
-      "ratio": 7.84,
-      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif"
+      "count": 1762,
+      "ratio": 7.56,
+      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZccheer2_1786865847351.gif?type=f60_60"
     },
     {
       "token": "zcPush",
       "displayToken": "zcPush",
       "tokenTitle": "zcPush",
-      "count": 1540,
-      "ratio": 6.89,
+      "count": 1558,
+      "ratio": 6.68,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcD_1774901910776.gif"
     },
     {
       "token": "zcHhh",
       "displayToken": "zcHhh",
       "tokenTitle": "zcHhh",
-      "count": 1379,
-      "ratio": 6.17,
+      "count": 1419,
+      "ratio": 6.09,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHhh_1776577685697.png"
     },
     {
       "token": "zcBye",
       "displayToken": "zcBye",
       "tokenTitle": "zcBye",
-      "count": 1012,
-      "ratio": 4.53,
+      "count": 1072,
+      "ratio": 4.6,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcBye_1774901717683.png"
     },
     {
       "token": "zcHi",
       "displayToken": "zcHi",
       "tokenTitle": "zcHi",
-      "count": 847,
-      "ratio": 3.79,
-      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png?type=f60_60"
+      "count": 939,
+      "ratio": 4.03,
+      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcHi_1774901709581.png"
     },
     {
       "token": "zcDance",
       "displayToken": "zcDance",
       "tokenTitle": "zcDance",
-      "count": 619,
+      "count": 646,
       "ratio": 2.77,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcDance_1776577675555.png?type=f60_60"
-    },
-    {
-      "token": "zcLoding",
-      "displayToken": "zcLoding",
-      "tokenTitle": "zcLoding",
-      "count": 243,
-      "ratio": 1.09,
-      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcDd_1774901884591.gif?type=f60_60"
     },
     {
       "token": "zcOpen",
       "displayToken": "zcOpen",
       "tokenTitle": "zcOpen",
-      "count": 241,
-      "ratio": 1.08,
-      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZss_1774901864820.gif"
+      "count": 281,
+      "ratio": 1.21,
+      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcZss_1774901864820.gif?type=f60_60"
+    },
+    {
+      "token": "zcLoding",
+      "displayToken": "zcLoding",
+      "tokenTitle": "zcLoding",
+      "count": 246,
+      "ratio": 1.06,
+      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcDd_1774901884591.gif"
     },
     {
       "token": "d_59",
       "displayToken": "d_59",
       "tokenTitle": "d_59",
       "count": 238,
-      "ratio": 1.06,
+      "ratio": 1.02,
       "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_19.gif"
+    },
+    {
+      "token": "d_54",
+      "displayToken": "d_54",
+      "tokenTitle": "d_54",
+      "count": 216,
+      "ratio": 0.93,
+      "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_14.gif"
     },
     {
       "token": "d_47",
       "displayToken": "d_47",
       "tokenTitle": "d_47",
       "count": 214,
-      "ratio": 0.96,
+      "ratio": 0.92,
       "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_07.gif"
+    },
+    {
+      "token": "d_94",
+      "displayToken": "d_94",
+      "tokenTitle": "d_94",
+      "count": 211,
+      "ratio": 0.91,
+      "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/c_22.png"
     },
     {
       "token": "d_108",
       "displayToken": "d_108",
       "tokenTitle": "d_108",
       "count": 210,
-      "ratio": 0.94,
+      "ratio": 0.9,
       "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/c_36.png"
-    },
-    {
-      "token": "d_94",
-      "displayToken": "d_94",
-      "tokenTitle": "d_94",
-      "count": 206,
-      "ratio": 0.92,
-      "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/c_22.png"
-    },
-    {
-      "token": "d_54",
-      "displayToken": "d_54",
-      "tokenTitle": "d_54",
-      "count": 174,
-      "ratio": 0.78,
-      "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_14.gif"
     },
     {
       "token": "zcCry",
       "displayToken": "zcCry",
       "tokenTitle": "zcCry",
-      "count": 163,
-      "ratio": 0.73,
+      "count": 179,
+      "ratio": 0.77,
       "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcCry_1774945922974.png"
     },
     {
@@ -344,7 +345,7 @@
       "displayToken": "d_42",
       "tokenTitle": "d_42",
       "count": 161,
-      "ratio": 0.72,
+      "ratio": 0.69,
       "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_02.gif"
     },
     {
@@ -352,16 +353,16 @@
       "displayToken": "d_43",
       "tokenTitle": "d_43",
       "count": 143,
-      "ratio": 0.64,
+      "ratio": 0.61,
       "imageUrl": "https://ssl.pstatic.net/static/nng/glive/icon/b_03.gif"
     },
     {
-      "token": "zcHeart1",
-      "displayToken": "zcHeart1",
-      "tokenTitle": "zcHeart1",
-      "count": 118,
-      "ratio": 0.53,
-      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcCc_1774901731135.png?type=f60_60"
+      "token": "zcRock",
+      "displayToken": "zcRock",
+      "tokenTitle": "zcRock",
+      "count": 134,
+      "ratio": 0.57,
+      "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcRock_1775969167302.gif"
     }
   ],
   "topMomentClips": [
@@ -414,7 +415,7 @@
           "tokenTitle": "zcLoding",
           "count": 19,
           "ratio": 21.35,
-          "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcDd_1774901884591.gif?type=f60_60"
+          "imageUrl": "https://nng-phinf.pstatic.net/glive/subscription/emoji/3a5c68e21e1de59efc438313f908dd6f/1/zcDd_1774901884591.gif"
         },
         {
           "token": "d_90",
@@ -439,5 +440,5 @@
       "audioUrl": ""
     }
   ],
-  "wordSearchFile": "./data/word-search/search-2026-12-20261216075400-8897452d.json"
+  "wordSearchFile": "./data/word-search/search-2026-12-20261217185621-8897452d.json"
 }
