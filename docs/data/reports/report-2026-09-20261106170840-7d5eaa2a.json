@@ -1,5 +1,5 @@
 {
-  "id": "chzzk-merge-log-임재천-2026-09-20261106-170840.json",
+  "id": "chzzk-merge-log-임재천-2026-09-20261106-170840.json.gz",
   "label": "2026-09",
   "title": "임재천 2026-09 채팅 리포트",
   "subtitle": "2026-09-01 ~ 2026-09-29",
@@ -448,5 +448,5 @@
       "audioUrl": ""
     }
   ],
-  "wordSearchFile": "./data/word-search/search-2026-09-20261106170840-8897452d.json"
+  "wordSearchFile": "./data/word-search/search-2026-09-20261106170840-7d5eaa2a.json"
 }

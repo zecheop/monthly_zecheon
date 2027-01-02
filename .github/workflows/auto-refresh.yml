@@ -80,6 +80,25 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain analysis_logs chat_archive)" ]; then
             git add analysis_logs chat_archive
-            git commit --amend --no-edit
-            git push --force origin HEAD:main
+            git commit -m "Auto-update analysis logs ($(date -u +%Y-%m-%dT%H:%MZ))"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep 5
+            done
+            echo "Failed to push analyzer logs after 3 attempts" >&2
+            exit 1
           fi
+
+      - name: Write failure summary
+        if: failure()
+        run: |
+          {
+            echo "### Auto refresh failed"
+            echo "- Time (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Event: ${{ github.event_name }}"
+            echo "- Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- Check: analysis_logs push conflicts, Chzzk API 404/timeout, or SSH deploy key secrets."
+          } >> "$GITHUB_STEP_SUMMARY"

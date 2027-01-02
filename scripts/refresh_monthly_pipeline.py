@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import subprocess
@@ -17,6 +18,7 @@ KST = ZoneInfo("Asia/Seoul")
 BASE_DIR = Path(__file__).resolve().parents[1]
 ANALYZER_ROOT = BASE_DIR.parent / "chzzk-chat-analyzer"
 ANALYSIS_LOG_DIR = ANALYZER_ROOT / "analysis_logs"
+RETRY_INCOMPLETE_MAX_AGE_DAYS = 14
 
 if str(ANALYZER_ROOT) not in sys.path:
     sys.path.insert(0, str(ANALYZER_ROOT))
@@ -88,20 +90,29 @@ def month_date_range(dt: datetime) -> tuple[str, str]:
     return dt.strftime("%Y-%m-01"), dt.strftime("%Y-%m-%d")
 
 
-def find_latest_month_log(month_label: str) -> Optional[Path]:
-    candidates = sorted(ANALYSIS_LOG_DIR.glob(f"chzzk-merge-log-*-{month_label}-*.json"))
-    return candidates[-1] if candidates else None
+def read_log_payload(path: Path) -> dict:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def find_month_logs(month_label: str) -> list[Path]:
-    return sorted(ANALYSIS_LOG_DIR.glob(f"chzzk-merge-log-*-{month_label}-*.json"))
+    found = [p for p in ANALYSIS_LOG_DIR.glob(f"chzzk-merge-log-*-{month_label}-*.json") if p.is_file()]
+    found.extend(p for p in ANALYSIS_LOG_DIR.glob(f"chzzk-merge-log-*-{month_label}-*.json.gz") if p.is_file())
+    return sorted(set(found), key=lambda p: p.name)
+
+
+def find_latest_month_log(month_label: str) -> Optional[Path]:
+    candidates = find_month_logs(month_label)
+    return candidates[-1] if candidates else None
 
 
 def load_logged_video_numbers(log_path: Optional[Path]) -> set[int]:
     if not log_path or not log_path.exists():
         return set()
     try:
-        payload = json.loads(log_path.read_text(encoding="utf-8"))
+        payload = read_log_payload(log_path)
     except (OSError, ValueError, TypeError):
         return set()
     videos = ((payload.get("summary") or {}).get("videos") or [])
@@ -119,11 +130,84 @@ def load_logged_video_items(log_path: Optional[Path]) -> list[dict]:
     if not log_path or not log_path.exists():
         return []
     try:
-        payload = json.loads(log_path.read_text(encoding="utf-8"))
+        payload = read_log_payload(log_path)
     except (OSError, ValueError, TypeError):
         return []
     videos = ((payload.get("summary") or {}).get("videos") or [])
     return [dict(row) for row in videos if isinstance(row, dict) and row.get("videoNo")]
+
+
+def parse_video_datetime_kst(video: dict) -> Optional[datetime]:
+    raw_ts = video.get("publishDateAt")
+    if raw_ts:
+        try:
+            ts = float(raw_ts)
+            if ts > 1e12:
+                ts /= 1000.0
+            return datetime.fromtimestamp(ts, tz=KST)
+        except (TypeError, ValueError, OSError):
+            pass
+    for key in ("liveOpenDate", "publishDate"):
+        raw = str(video.get(key) or "").strip()
+        if not raw:
+            continue
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S"):
+            try:
+                return datetime.strptime(raw[:19], fmt).replace(tzinfo=KST)
+            except ValueError:
+                continue
+    return None
+
+
+def load_retryable_video_numbers(
+    log_path: Optional[Path],
+    *,
+    now: Optional[datetime] = None,
+    max_age_days: int = RETRY_INCOMPLETE_MAX_AGE_DAYS,
+) -> set[int]:
+    """수집이 failed/partial로 끝난 최근 방송(기본 14일 이내)을 재시도 대상으로 고른다."""
+    if not log_path or not log_path.exists():
+        return set()
+    ref_now = now or datetime.now(KST)
+    cutoff = ref_now - timedelta(days=max_age_days)
+    retryable: set[int] = set()
+    for row in load_logged_video_items(log_path):
+        status = str(row.get("collectionStatus") or "").strip().lower()
+        if status == "complete":
+            continue
+        dt = parse_video_datetime_kst(row)
+        if dt is None or dt < cutoff:
+            continue
+        try:
+            retryable.add(int(row["videoNo"]))
+        except (TypeError, ValueError, KeyError):
+            continue
+    return retryable
+
+
+def video_state_map(videos: Iterable[dict]) -> dict[int, tuple[str, int]]:
+    out: dict[int, tuple[str, int]] = {}
+    for row in videos:
+        try:
+            vno = int(row.get("videoNo"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        status = str(row.get("collectionStatus") or "").strip().lower()
+        cnt = int(row.get("messageCount") or row.get("collectedMessageCount") or 0)
+        out[vno] = (status, cnt)
+    return out
+
+
+def has_video_improvement(prev_states: dict[int, tuple[str, int]], new_videos: Iterable[dict], target_ids: set[int]) -> bool:
+    new_states = video_state_map(new_videos)
+    for vno in target_ids:
+        old_status, old_cnt = prev_states.get(vno, ("", 0))
+        new_status, new_cnt = new_states.get(vno, ("", 0))
+        if old_status != "complete" and new_status == "complete":
+            return True
+        if new_cnt > old_cnt:
+            return True
+    return False
 
 
 def normalize_video_numbers(videos: Iterable[dict]) -> set[int]:
@@ -190,7 +274,9 @@ def detect_new_current_month_videos(*, force: bool = False) -> tuple[dict, list[
     existing_video_numbers = load_logged_video_numbers(latest_log)
     logged_videos = load_logged_video_items(latest_log)
     current_video_numbers = normalize_video_numbers(videos)
-    unseen_video_numbers = current_video_numbers - existing_video_numbers
+    brand_new_numbers = current_video_numbers - existing_video_numbers
+    retryable_video_numbers = load_retryable_video_numbers(latest_log, now=now) & current_video_numbers
+    unseen_video_numbers = brand_new_numbers | retryable_video_numbers
     retained_video_numbers = normalize_video_numbers(logged_videos) - current_video_numbers
     merged_videos = merge_current_and_logged_videos(videos, logged_videos)
     metadata = {
@@ -202,11 +288,14 @@ def detect_new_current_month_videos(*, force: bool = False) -> tuple[dict, list[
         "latestLog": latest_log,
         "force": force,
         "retainedVideoNumbers": retained_video_numbers,
+        "brandNewVideoNumbers": brand_new_numbers,
+        "retryableVideoNumbers": retryable_video_numbers,
+        "prevVideoStates": video_state_map(logged_videos),
     }
     return metadata, merged_videos, existing_video_numbers, unseen_video_numbers
 
 
-def build_current_month_log(metadata: dict, videos: list[dict]) -> Path:
+def build_current_month_log(metadata: dict, videos: list[dict]) -> Optional[Path]:
     channel_id = metadata["channelId"]
     timeout = int(metadata["timeout"])
     session = build_session(os.getenv("USER_AGENT", DEFAULT_USER_AGENT))
@@ -230,6 +319,13 @@ def build_current_month_log(metadata: dict, videos: list[dict]) -> Path:
         custom_excluded_words=None,
         custom_word_groups=custom_word_groups,
     )
+    # 재시도만으로 실행된 경우 실제로 개선된 방송이 없으면 저장/커밋을 생략한다(무한 커밋 방지).
+    brand_new = metadata.get("brandNewVideoNumbers") or set()
+    retryable = metadata.get("retryableVideoNumbers") or set()
+    if not metadata.get("force") and not brand_new and retryable:
+        prev_states = metadata.get("prevVideoStates") or {}
+        if not has_video_improvement(prev_states, summary.get("videos") or [], retryable):
+            return None
     summary["analysisPeriod"] = build_calendar_analysis_period(
         metadata["dateFrom"],
         metadata["dateTo"],
@@ -290,19 +386,29 @@ def merge_late_videos_into_previous_month(*, dry_run: bool = False) -> Optional[
         timeout=timeout,
     )
     logged_numbers = load_logged_video_numbers(previous_log)
+    retryable_numbers = load_retryable_video_numbers(previous_log, now=now)
     late_videos = sorted(
-        (video for video in videos if int(video.get("videoNo") or 0) not in logged_numbers),
+        (
+            video
+            for video in videos
+            if int(video.get("videoNo") or 0) not in logged_numbers
+            or int(video.get("videoNo") or 0) in retryable_numbers
+        ),
         key=parse_video_sort_timestamp,
     )
     if not late_videos:
         return None
     if dry_run:
-        return f"{previous_label} 로그에 늦게 올라온 방송 {len(late_videos)}개를 더해야 합니다. (--dry-run)"
+        return f"{previous_label} 로그에 늦게 올라왔거나 재시도가 필요한 방송 {len(late_videos)}개가 있습니다. (--dry-run)"
 
-    payload = json.loads(previous_log.read_text(encoding="utf-8"))
+    payload = read_log_payload(previous_log)
     summary = payload["summary"]
+    prev_by_no = {int(v["videoNo"]): v for v in (summary.get("videos") or []) if v.get("videoNo")}
+    prev_states = video_state_map(prev_by_no.values())
     custom_word_groups = load_web_ui_preferences().get("customWordGroups") or ""
+    changed_count = 0
     for video in late_videos:
+        vno = int(video.get("videoNo") or 0)
         video_summary = month_patch.analyze_video_for_month(
             session,
             video,
@@ -311,7 +417,26 @@ def merge_late_videos_into_previous_month(*, dry_run: bool = False) -> Optional[
             stopwords=stopwords,
             custom_word_groups=custom_word_groups,
         )
-        summary = month_patch.patch_summary(summary, video_summary, +1, video_entry=video_summary["videos"][0])
+        new_entry = video_summary["videos"][0]
+        if vno in prev_by_no:
+            old_status, old_cnt = prev_states.get(vno, ("", 0))
+            if not has_video_improvement(prev_states, [new_entry], {vno}):
+                continue
+            if old_cnt > 0:
+                # 기존 부분 수집분을 빼려면 저장된 원본/캐시로 재계산 후 제거한다.
+                old_summary = month_patch.analyze_video_for_month(
+                    session,
+                    prev_by_no[vno],
+                    summary,
+                    timeout=timeout,
+                    stopwords=stopwords,
+                    custom_word_groups=custom_word_groups,
+                )
+                summary = month_patch.patch_summary(summary, old_summary, -1)
+        summary = month_patch.patch_summary(summary, video_summary, +1, video_entry=new_entry)
+        changed_count += 1
+    if changed_count == 0:
+        return None
     summary = apply_previous_period_comparisons(summary, load_all_mergeable_log_payloads(str(ANALYZER_ROOT)))
     new_path = save_mergeable_log(
         summary,
@@ -324,7 +449,7 @@ def merge_late_videos_into_previous_month(*, dry_run: bool = False) -> Optional[
         saved_result_anonymized_top_chatters=False,
     )
     cleanup_superseded_month_logs(previous_label, new_path, dry_run=False)
-    return f"{previous_label} 로그에 늦게 올라온 방송 {len(late_videos)}개를 더했습니다."
+    return f"{previous_label} 로그에 방송 {changed_count}개를 반영(추가/재시도)했습니다."
 
 
 def build_pages_site() -> None:
@@ -381,6 +506,13 @@ def refresh_monthly_pipeline(*, force: bool = False, dry_run: bool = False, allo
         return RefreshResult(True, False, False, preview_message + " (--dry-run)")
 
     log_path = build_current_month_log(metadata, videos)
+    if log_path is None:
+        return RefreshResult(
+            False,
+            False,
+            False,
+            f"{month_label} 실패/부분 방송을 재시도했지만 아직 개선되지 않아 기존 로그를 유지합니다.",
+        )
     removed_logs = cleanup_superseded_month_logs(month_label, log_path, dry_run=False)
     build_pages_site()
     live_changed = stage_commit_push_docs(month_label, dry_run=False)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -173,13 +174,18 @@ def ensure_log_dir() -> None:
 
 
 def load_payload(path: Path) -> dict:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def list_report_paths() -> list[Path]:
     ensure_log_dir()
+    found = [path for path in LOG_DIR.glob("*.json") if path.is_file()]
+    found.extend(path for path in LOG_DIR.glob("*.json.gz") if path.is_file())
     return sorted(
-        [path for path in LOG_DIR.glob("*.json") if path.is_file()],
+        set(found),
         key=lambda path: (
             parse_datetime(load_payload(path).get("generatedAt")) or datetime.min,
             path.name,
