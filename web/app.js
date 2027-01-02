@@ -3,7 +3,6 @@ const state = {
   currentReportId: '',
   currentReport: null,
   currentView: 'summary',
-  reportPickerOpen: false,
   searchCache: new Map(),
   hasLoadedReport: false,
   gameFile: '',
@@ -22,7 +21,8 @@ const state = {
   gameTransitionTimer: null,
 };
 
-const openReportPickerEl = document.getElementById('open-report-picker');
+const heroEnterEl = document.getElementById('hero-enter');
+const siteMarkEl = document.getElementById('site-mark');
 const heroIssueEl = document.getElementById('hero-issue');
 const reportPickerEl = document.getElementById('report-picker');
 const archiveListEl = document.getElementById('archive-list');
@@ -35,7 +35,7 @@ const navTabEls = Array.from(document.querySelectorAll('[data-view-tab]'));
 const heroVideoEl = document.getElementById('hero-video');
 const HERO_VIDEO_STORAGE_KEY = 'monthly-zecheon-last-hero-video';
 const REPORT_STORAGE_KEY = 'monthly-zecheon-last-report-id';
-const SUMMARY_SCROLL_LOCK_MS = 620;
+const SUMMARY_CALL_REVEAL_MS = 1100;
 const GAME_VIDEO_AUDIBLE_VOLUME = 0.58;
 const GAME_VIDEO_FADE_IN_MS = 360;
 const GAME_VIDEO_FADE_OUT_MS = 220;
@@ -235,7 +235,9 @@ function updateScrollState() {
 }
 
 function syncBodyViewState() {
-  document.body.classList.toggle('game-mode', state.currentView === 'game');
+  ['summary', 'stats', 'game'].forEach((view) => {
+    document.documentElement.classList.toggle(`view-${view}`, state.currentView === view);
+  });
 }
 
 function formatIssueTag(sourceText) {
@@ -301,36 +303,70 @@ function updateHeroIssue() {
   heroIssueEl.classList.remove('hidden');
 }
 
-function updateHeroAction() {
-  openReportPickerEl.classList.toggle('hidden', state.currentView !== 'stats');
-}
-
 function renderArchiveList() {
   if (!state.reports.length) {
-    archiveListEl.innerHTML = '<div class="archive-empty">월간 로그가 아직 없습니다.</div>';
+    archiveListEl.innerHTML = '<p class="month-empty">월간 로그가 아직 없습니다.</p>';
     return;
   }
-  archiveListEl.innerHTML = state.reports.map((report) => `
-    <button class="archive-chip ${report.id === state.currentReportId ? 'active' : ''}" type="button" data-report-id="${escapeHtml(report.id)}">
-      <span class="archive-chip-label">${escapeHtml(report.label || report.title)}</span>
-      <span class="archive-chip-meta">${escapeHtml(report.subtitle || '')}</span>
-    </button>
-  `).join('');
+  let lastYear = '';
+  archiveListEl.innerHTML = state.reports.map((report) => {
+    const [, year = '', month = ''] = String(report.label || '').match(/(\d{4})-(\d{2})/) || [];
+    const isCurrent = report.id === state.currentReportId;
+    const yearMarkup = year && year !== lastYear ? `<span class="month-year">${escapeHtml(year)}</span>` : '';
+    lastYear = year || lastYear;
+    return `${yearMarkup}<button class="month-link ${isCurrent ? 'active' : ''}" type="button" data-report-id="${escapeHtml(report.id)}" aria-pressed="${isCurrent}" aria-label="${escapeHtml(formatMonthLabel(report.label))}">${month ? `${Number(month)}월` : escapeHtml(report.label || report.title)}</button>`;
+  }).join('');
+  revealCurrentMonth();
+}
+
+function revealCurrentMonth() {
+  const activeEl = archiveListEl.querySelector('.month-link.active');
+  if (activeEl) {
+    archiveListEl.scrollLeft = activeEl.offsetLeft - ((archiveListEl.clientWidth - activeEl.offsetWidth) / 2);
+  }
+}
+
+function formatMonthLabel(label) {
+  const match = String(label || '').match(/(\d{4})-(\d{2})/);
+  return match ? `${match[1]}년 ${Number(match[2])}월` : String(label || '');
+}
+
+function formatPeriod(subtitle) {
+  const dates = String(subtitle || '').match(/\d{4}-\d{2}-\d{2}/g);
+  return dates && dates.length === 2
+    ? dates.map((value) => value.slice(5).replace('-', '.')).join(' – ')
+    : String(subtitle || '');
 }
 
 function renderReportPickerVisibility() {
-  reportPickerEl.classList.toggle('hidden', !(state.currentView !== 'game' && state.reportPickerOpen));
+  reportPickerEl.classList.toggle('hidden', state.currentView !== 'stats');
+  revealCurrentMonth();
 }
 
 function updateNavState() {
   navTabEls.forEach((element) => {
-    const targetView = element.getAttribute('data-view-tab') || 'stats';
-    element.classList.toggle('active', targetView === state.currentView);
+    const isActive = element.getAttribute('data-view-tab') === state.currentView;
+    element.classList.toggle('active', isActive);
+    if (isActive) {
+      element.setAttribute('aria-current', 'page');
+    } else {
+      element.removeAttribute('aria-current');
+    }
   });
 }
 
+function updateDocumentTitle() {
+  document.title = state.currentView === 'stats' && state.currentReport
+    ? `${formatMonthLabel(state.currentReport.label)} | 월간 재첩`
+    : '월간 재첩';
+}
+
+function scrollToContent() {
+  document.getElementById('content')?.scrollIntoView({ block: 'start' });
+}
+
 function setCurrentView(view, options = {}) {
-  const { syncHash = true, scrollToContent = false } = options;
+  const { syncHash = true, scrollToContent: shouldScroll = false } = options;
   state.currentView = view === 'game'
     ? 'game'
     : view === 'stats'
@@ -343,93 +379,79 @@ function setCurrentView(view, options = {}) {
   setReportVisible(state.currentView === 'stats' && !!state.currentReport);
   setGameVisible(state.currentView === 'game');
   updateHeroIssue();
-  updateHeroAction();
+  updateDocumentTitle();
   if (state.currentView === 'game') {
     renderGame({ forceMediaPlayback: true });
   }
   if (syncHash) {
     syncLocationHash();
   }
-  if (scrollToContent) {
-    document.getElementById('content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (shouldScroll) {
+    scrollToContent();
   }
 }
 
-function openReportPicker() {
-  state.reportPickerOpen = true;
-  setCurrentView('stats', { syncHash: true });
-  renderReportPickerVisibility();
-  requestAnimationFrame(() => {
-    reportPickerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-}
-
-function splitRows(rows) {
-  const splitIndex = Math.ceil(rows.length / 2);
-  return [rows.slice(0, splitIndex), rows.slice(splitIndex)];
-}
-
-function buildSignalWidth(rowRatio, maxRatio) {
-  const ratio = Number(rowRatio || 0);
-  const topRatio = Math.max(Number(maxRatio || 0), 0.0001);
-  const normalized = Math.min(1, Math.max(0, ratio / topRatio));
-  return Math.round(18 + (Math.pow(normalized, 0.6) * 82));
-}
-
-function renderSignalSection(title, rows, kind, emptyText) {
-  if (!rows || !rows.length) {
-    return `
-      <article class="panel-card signal-stage signal-stage-${kind}">
-        <div class="section-head">
-          <h3>${escapeHtml(title)}</h3>
-        </div>
-        <p class="item-meta">${escapeHtml(emptyText)}</p>
-      </article>
-    `;
-  }
-
-  const maxRatio = rows.reduce((best, row) => Math.max(best, Number(row?.ratio || 0)), 0);
-  const columns = splitRows(rows);
-
+function renderRankingSection(title, rows, emptyText, renderRows) {
   return `
-    <article class="panel-card signal-stage signal-stage-${kind}">
-      <div class="section-head">
-        <h3>${escapeHtml(title)}</h3>
-      </div>
-      <div class="signal-list">
-        ${columns.map((columnRows) => `
-          <div class="signal-column">
-            ${columnRows.map((row, rowIndex) => {
-              const index = rows.indexOf(row) + 1;
-              const rawDisplayLabel = row.displayToken || row.token;
-              const displayLabel = getVisibleRowLabel(row, kind, 'signal');
-              const isGrouped = kind === 'word' && row.tokenTitle && normalizeComparableText(row.tokenTitle) !== normalizeComparableText(rawDisplayLabel);
-              const fill = buildSignalWidth(row.ratio, maxRatio);
-              const rankClass = index === 1 ? ' is-rank-gold' : index === 2 ? ' is-rank-silver' : index === 3 ? ' is-rank-bronze' : '';
-              return `
-                <article class="signal-row signal-row-${kind}${rankClass}" style="--fill:${fill}%;">
-                  <div class="signal-row-fill"></div>
-                  <div class="rank-badge ${index === 1 ? 'is-gold' : ''}${index === 2 ? ' is-silver' : ''}${index === 3 ? ' is-bronze' : ''}">${index}</div>
-                  <div class="rank-main">
-                    <div class="token-title" title="${escapeHtml(row.tokenTitle || rawDisplayLabel)}">
-                      ${row.imageUrl ? `<img src="${escapeHtml(row.imageUrl)}" alt="${escapeHtml(rawDisplayLabel)}">` : ''}
-                      <div class="token-title-text">
-                        ${displayLabel ? `<span class="token-primary">${escapeHtml(displayLabel)}</span>` : ''}
-                        ${isGrouped ? `<span class="token-aliases">${escapeHtml(row.tokenTitle)}</span>` : ''}
-                      </div>
-                    </div>
-                    <div class="item-meta">${escapeHtml(formatRatio(row.ratio))}</div>
-                  </div>
-                  <div class="item-value">
-                    <strong>${escapeHtml(formatNumber(row.count))}</strong>
-                  </div>
-                </article>
-              `;
-            }).join('')}
-          </div>
-        `).join('')}
-      </div>
-    </article>
+    <section class="ranking">
+      <h3>${escapeHtml(title)}</h3>
+      ${rows && rows.length ? renderRows(rows) : `<p class="ranking-empty">${escapeHtml(emptyText)}</p>`}
+    </section>
+  `;
+}
+
+function getWordAliases(row) {
+  const label = normalizeComparableText(row.displayToken || row.token);
+  return String(row.tokenTitle || '')
+    .split('+')
+    .map((value) => value.trim())
+    .filter((value) => value && normalizeComparableText(value) !== label)
+    .join(' · ');
+}
+
+function renderWordRows(rows) {
+  const [first, ...rest] = rows;
+  const topCount = Math.max(Number(first.count || 0), 1);
+  const firstAliases = getWordAliases(first);
+  return `
+    <ol class="word-ranking" style="--rows:${Math.ceil(rest.length / 2)};">
+      <li class="word-first">
+        <span class="word-rank">1</span>
+        <span class="word-first-label">${escapeHtml(getVisibleRowLabel(first, 'word'))}${firstAliases ? `<small>${escapeHtml(firstAliases)}</small>` : ''}</span>
+        <span class="word-first-count">${escapeHtml(formatNumber(first.count))}<small>회 · ${escapeHtml(formatRatio(first.ratio))}</small></span>
+      </li>
+      ${rest.map((row, index) => {
+        const aliases = getWordAliases(row);
+        const share = Math.min(1, Number(row.count || 0) / topCount);
+        return `
+          <li class="word-row" style="--share-ratio:${share.toFixed(4)};">
+            <span class="word-rank">${index + 2}</span>
+            <span class="word-label" title="${escapeHtml(row.tokenTitle || '')}">${escapeHtml(getVisibleRowLabel(row, 'word'))}${aliases ? `<small>${escapeHtml(aliases)}</small>` : ''}</span>
+            <span class="word-ratio">${escapeHtml(formatRatio(row.ratio))}</span>
+            <strong class="word-count">${escapeHtml(formatNumber(row.count))}</strong>
+          </li>
+        `;
+      }).join('')}
+    </ol>
+  `;
+}
+
+function renderEmoteRows(rows) {
+  return `
+    <ol class="emote-ranking">
+      ${rows.map((row, index) => {
+        const label = row.displayToken || row.token || '';
+        return `
+          <li class="emote-item">
+            <span class="emote-rank">${index + 1}</span>
+            ${row.imageUrl ? `<img src="${escapeHtml(row.imageUrl)}" alt="" loading="lazy">` : '<span class="emote-blank"></span>'}
+            <strong>${escapeHtml(formatNumber(row.count))}</strong>
+            <span class="emote-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+            <span class="emote-ratio">${escapeHtml(formatRatio(row.ratio))}</span>
+          </li>
+        `;
+      }).join('')}
+    </ol>
   `;
 }
 
@@ -670,20 +692,21 @@ function renderSummary() {
 
   summaryRootEl.innerHTML = `
     <div class="summary-wrap">
-      <div class="summary-scroller" data-summary-scroller>
-        <section class="summary-scene summary-scene-intro is-current" data-summary-scene>
+      <div class="summary-progress" data-summary-progress>
+        ${Array.from({ length: 5 }, (_, index) => `
+          <button class="summary-progress-dot" type="button" data-summary-dot="${index}" aria-label="요약 ${index + 1}번째 장면으로 이동"></button>
+        `).join('')}
+      </div>
+      <div class="summary-scenes">
+        <section class="summary-scene summary-scene-intro" data-summary-scene>
           <div class="summary-scene-inner">
             <div class="summary-logo-story">
-              <span class="summary-leading-text">지금까지</span>
-              ${logoUrl ? `<span class="summary-logo-pill"><img src="${escapeHtml(logoUrl)}" alt="치지직 로고"></span>` : ''}
-              <span class="summary-trailing-text">에서...</span>
+              <span>지금까지</span>
+              ${logoUrl ? `<img src="${escapeHtml(logoUrl)}" alt="치지직">` : ''}
+              <span>에서...</span>
             </div>
           </div>
-          <div class="summary-scroll-hint">
-            <span class="summary-scroll-mouse" aria-hidden="true"><span></span></span>
-            <span class="summary-scroll-arrow" aria-hidden="true">⌄</span>
-            <p>휠을 내려 요약을 살펴보세요</p>
-          </div>
+          <p class="summary-scroll-hint">아래로 내려 요약을 살펴보세요</p>
         </section>
 
         <section class="summary-scene summary-scene-stat" data-summary-scene>
@@ -714,7 +737,7 @@ function renderSummary() {
               <strong data-summary-counter>${escapeHtml(formatNumber(1))}</strong>
               <span>개</span>
             </div>
-            <p class="summary-line summary-line-tail summary-counter-caption" data-summary-counter-caption>그동안 ${escapeHtml(formatNumber(messageCount))}개의 채팅이 있었네요!</p>
+            <p class="summary-line summary-line-tail summary-counter-caption" data-summary-counter-caption>그동안 이만큼의 채팅이 있었네요!</p>
           </div>
         </section>
 
@@ -738,183 +761,69 @@ function renderSummary() {
 
         <section class="summary-scene summary-scene-finale" data-summary-scene>
           <div class="summary-scene-inner">
-            <div class="summary-top-chatter-card is-finale is-cta">
-              <p class="summary-question summary-question-small">통계 탭과, 게임 탭도 확인해보세요!</p>
+            <p class="summary-line">통계 탭과 게임 탭도 확인해보세요!</p>
+            <div class="summary-next">
+              <button type="button" data-go-view="stats">월별 통계 보기</button>
+              <button type="button" data-go-view="game">게임 하러 가기</button>
             </div>
           </div>
         </section>
       </div>
-      <div class="summary-progress" data-summary-progress>
-        ${Array.from({ length: 5 }, (_, index) => `
-          <button class="summary-progress-dot ${index === 0 ? 'is-current' : ''}" type="button" data-summary-dot="${index}" aria-label="요약 ${index + 1}번째 장면으로 이동"></button>
-        `).join('')}
-      </div>
     </div>
   `;
 
-  const scrollerEl = summaryRootEl.querySelector('[data-summary-scroller]');
   const sceneEls = Array.from(summaryRootEl.querySelectorAll('[data-summary-scene]'));
   const dotEls = Array.from(summaryRootEl.querySelectorAll('[data-summary-dot]'));
-  if (!scrollerEl || !sceneEls.length) {
-    return;
-  }
+  let callRevealTimer = 0;
 
-  let wheelLocked = false;
-  let wheelLockTimer = 0;
-  let currentSummarySceneIndex = -1;
-  let callSceneRevealed = false;
-
-  const syncCallRevealState = () => {
-    sceneEls[3]?.classList.toggle('is-revealed', callSceneRevealed);
+  const activateScene = (activeIndex) => {
+    sceneEls.forEach((sceneEl, index) => sceneEl.classList.toggle('is-current', index === activeIndex));
+    dotEls.forEach((dotEl, index) => dotEl.classList.toggle('is-current', index === activeIndex));
+    if (activeIndex === 2) {
+      animateSummaryCounter(
+        sceneEls[2].querySelector('[data-summary-counter]'),
+        sceneEls[2].querySelector('[data-summary-counter-caption]'),
+        messageCount,
+      );
+    }
+    window.clearTimeout(callRevealTimer);
+    if (activeIndex === 3) {
+      callRevealTimer = window.setTimeout(() => sceneEls[3].classList.add('is-revealed'), SUMMARY_CALL_REVEAL_MS);
+    } else {
+      sceneEls[3].classList.remove('is-revealed');
+    }
   };
 
-  const getCurrentSummaryStepIndex = () => {
-    if (currentSummarySceneIndex <= 2) {
-      return Math.max(0, currentSummarySceneIndex);
-    }
-    if (currentSummarySceneIndex === 3) {
-      return callSceneRevealed ? 4 : 3;
-    }
-    if (currentSummarySceneIndex === 4) {
-      return 5;
-    }
-    return 0;
-  };
-
-  const applySummaryStep = (stepIndex) => {
-    const nextStep = Math.max(0, Math.min(5, stepIndex));
-    if (nextStep <= 2) {
-      callSceneRevealed = false;
-      syncCallRevealState();
-      scrollToSummaryScene(nextStep);
-      return;
-    }
-    if (nextStep === 3) {
-      callSceneRevealed = false;
-      syncCallRevealState();
-      scrollToSummaryScene(3);
-      return;
-    }
-    if (nextStep === 4) {
-      callSceneRevealed = true;
-      syncCallRevealState();
-      scrollToSummaryScene(3);
-      return;
-    }
-    callSceneRevealed = false;
-    syncCallRevealState();
-    scrollToSummaryScene(4);
-  };
-
-  const syncSummarySceneState = () => {
-    const viewportHeight = scrollerEl.clientHeight || 1;
-    const rawIndex = Math.round(scrollerEl.scrollTop / viewportHeight);
-    const activeIndex = Math.max(0, Math.min(sceneEls.length - 1, rawIndex));
-    sceneEls.forEach((sceneEl, index) => {
-      sceneEl.classList.toggle('is-current', index === activeIndex);
-      sceneEl.classList.toggle('is-before', index < activeIndex);
-      sceneEl.classList.toggle('is-after', index > activeIndex);
+  const sceneObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        activateScene(sceneEls.indexOf(entry.target));
+      }
     });
-    dotEls.forEach((dotEl, index) => {
-      dotEl.classList.toggle('is-current', index === activeIndex);
-    });
-    if (activeIndex !== currentSummarySceneIndex) {
-      const previousIndex = currentSummarySceneIndex;
-      currentSummarySceneIndex = activeIndex;
-      if (activeIndex === 2) {
-        animateSummaryCounter(
-          sceneEls[activeIndex].querySelector('[data-summary-counter]'),
-          sceneEls[activeIndex].querySelector('[data-summary-counter-caption]'),
-          messageCount,
-        );
-      }
-      if (activeIndex === 3 && previousIndex !== 3 && previousIndex !== 4) {
-        callSceneRevealed = false;
-      }
-      if (activeIndex !== 3) {
-        callSceneRevealed = false;
-      }
-      syncCallRevealState();
-    }
-  };
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sceneEls.forEach((sceneEl) => sceneObserver.observe(sceneEl));
 
-  const scrollToSummaryScene = (index) => {
-    const nextIndex = Math.max(0, Math.min(sceneEls.length - 1, index));
-    const nextSceneEl = sceneEls[nextIndex];
-    if (!nextSceneEl) {
-      return;
-    }
-    nextSceneEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const lockSummaryWheel = () => {
-    wheelLocked = true;
-    window.clearTimeout(wheelLockTimer);
-    wheelLockTimer = window.setTimeout(() => {
-      wheelLocked = false;
-    }, SUMMARY_SCROLL_LOCK_MS);
-  };
-
-  summaryRootEl.querySelectorAll('[data-summary-dot]').forEach((dotEl) => {
-    dotEl.addEventListener('click', () => {
-      const index = Number(dotEl.getAttribute('data-summary-dot') || 0);
-      scrollToSummaryScene(index);
+  dotEls.forEach((dotEl, index) => {
+    dotEl.addEventListener('click', () => sceneEls[index].scrollIntoView({ block: 'start' }));
+  });
+  summaryRootEl.querySelectorAll('[data-go-view]').forEach((buttonEl) => {
+    buttonEl.addEventListener('click', () => {
+      setCurrentView(buttonEl.getAttribute('data-go-view'), { scrollToContent: true });
     });
   });
-
-  scrollerEl.addEventListener('scroll', () => {
-    window.requestAnimationFrame(syncSummarySceneState);
-  }, { passive: true });
-
-  scrollerEl.addEventListener('wheel', (event) => {
-    if (window.innerWidth <= 900) {
-      return;
-    }
-    if (Math.abs(event.deltaY) < 18) {
-      return;
-    }
-    event.preventDefault();
-    if (wheelLocked) {
-      return;
-    }
-    const viewportHeight = scrollerEl.clientHeight || 1;
-    const currentIndex = Math.round(scrollerEl.scrollTop / viewportHeight);
-    const direction = event.deltaY > 0 ? 1 : -1;
-    if (direction < 0 && currentIndex === 0 && scrollerEl.scrollTop <= 12) {
-      event.preventDefault();
-      document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    const currentStep = getCurrentSummaryStepIndex();
-    const nextStep = Math.max(0, Math.min(5, currentStep + direction));
-    if (nextStep === currentStep) {
-      return;
-    }
-    lockSummaryWheel();
-    applySummaryStep(nextStep);
-  }, { passive: false });
-
-  scrollerEl.scrollTo({ top: 0, behavior: 'auto' });
-  syncSummarySceneState();
 }
 
 function renderReport(report) {
   const overview = report.overview || {};
-  document.title = `${report.label} | 월간 재첩`;
+  updateDocumentTitle();
   reportRootEl.innerHTML = `
-    <div class="report-shell">
-      <section class="report-intro">
-        <div class="report-intro-head">
-          <h2>${escapeHtml(report.label)}</h2>
-          <p class="report-subtitle">${escapeHtml(report.subtitle)} · 방송 ${escapeHtml(formatNumber(overview.videoCount))}개</p>
-        </div>
-      </section>
-
-      ${renderSignalSection('TOP20 단어', report.topWords, 'word', '상위 단어 데이터가 아직 없습니다.')}
-      ${renderSignalSection('TOP20 이모티콘', report.topEmotes, 'emote', '상위 이모티콘 데이터가 아직 없습니다.')}
-
-      <p class="public-filter-note">※ 일반어와 같은 표현을 일부 제외했습니다.</p>
-    </div>
+    <header class="report-head">
+      <h2>${escapeHtml(formatMonthLabel(report.label))}</h2>
+      <p>${escapeHtml(formatPeriod(report.subtitle))}<span>방송 ${escapeHtml(formatNumber(overview.videoCount))}개</span><span>채팅 ${escapeHtml(formatNumber(overview.messageCount))}개</span></p>
+    </header>
+    ${renderRankingSection('TOP20 단어', report.topWords, '상위 단어 데이터가 아직 없습니다.', renderWordRows)}
+    ${renderRankingSection('TOP20 이모티콘', report.topEmotes, '상위 이모티콘 데이터가 아직 없습니다.', renderEmoteRows)}
+    <p class="public-filter-note">※ 일반어와 같은 표현을 일부 제외했습니다.</p>
   `;
 }
 
@@ -1410,11 +1319,14 @@ function renderGameBreakdown(item) {
   if (!rows.length) {
     return '';
   }
+  const peak = rows.reduce((best, row) => (Number(row.count || 0) > Number(best.count || 0) ? row : best), rows[0]);
+  const peakCount = Math.max(Number(peak.count || 0), 1);
   return `
     <div class="guess-breakdown">
-      ${rows.map((row) => `
-        <span class="guess-breakdown-chip">${escapeHtml(row.label)} · ${escapeHtml(formatNumber(row.count))}회</span>
-      `).join('')}
+      <div class="guess-months" aria-hidden="true">
+        ${rows.map((row) => `<span class="${row === peak ? 'is-peak' : ''}" style="--h:${((Number(row.count || 0) / peakCount) * 100).toFixed(1)}%;" title="${escapeHtml(row.label)} · ${escapeHtml(formatNumber(row.count))}회"></span>`).join('')}
+      </div>
+      <p>가장 많이 쓴 달 ${escapeHtml(peak.label)} · ${escapeHtml(formatNumber(peak.count))}회</p>
     </div>
   `;
 }
@@ -1444,13 +1356,6 @@ function renderGameCard(item, options = {}) {
     return '';
   }
   const showGrouped = item.tokenTitle && normalizeComparableText(item.tokenTitle) !== normalizeComparableText(item.displayToken);
-  const footerMetaMarkup = showMeta
-    ? `
-      <div class="guess-card-footer-meta">
-        <span class="guess-rank">전체 ${escapeHtml(formatNumber(item.rank || 0))}위</span>
-      </div>
-    `
-    : '';
   const mediaKind = String(item.mediaKind || 'image').trim();
   const mediaUrl = String(item.mediaUrl || '').trim();
   const tokenId = normalizeGameTokenId(item.id || item.displayToken);
@@ -1487,9 +1392,8 @@ function renderGameCard(item, options = {}) {
           <strong>${showCount ? escapeHtml(formatNumber(item.count)) : '???'}</strong>
           <span>회</span>
         </div>
-        ${showMeta ? `<div class="guess-ratio">${escapeHtml(formatRatio(item.ratio))}</div>` : ''}
+        ${showMeta ? `<p class="guess-ratio">전체 ${escapeHtml(formatNumber(item.rank || 0))}위 · ${escapeHtml(formatRatio(item.ratio))}</p>` : ''}
         ${showMeta ? renderGameBreakdown(item) : ''}
-        ${footerMetaMarkup}
       </div>
     </article>
   `;
@@ -1750,8 +1654,8 @@ function renderGame(options = {}) {
   if (state.gameError) {
     gameRootEl.innerHTML = `
       <div class="game-wrap">
-        <article class="panel-card">
-          <p class="item-meta">${escapeHtml(state.gameError)}</p>
+        <article class="game-message">
+          <p>${escapeHtml(state.gameError)}</p>
         </article>
       </div>
     `;
@@ -1761,8 +1665,8 @@ function renderGame(options = {}) {
   if (!state.gameData) {
     gameRootEl.innerHTML = `
       <div class="game-wrap">
-        <article class="panel-card">
-          <p class="item-meta">게임 데이터를 준비하는 중입니다.</p>
+        <article class="game-message">
+          <p>게임 데이터를 준비하는 중입니다.</p>
         </article>
       </div>
     `;
@@ -1776,8 +1680,8 @@ function renderGame(options = {}) {
   if (!state.gameSession) {
     gameRootEl.innerHTML = `
       <div class="game-wrap">
-        <article class="panel-card">
-          <p class="item-meta">게임으로 보여줄 단어 데이터가 아직 부족합니다.</p>
+        <article class="game-message">
+          <p>게임으로 보여줄 단어 데이터가 아직 부족합니다.</p>
         </article>
       </div>
     `;
@@ -1785,6 +1689,7 @@ function renderGame(options = {}) {
   }
 
   const session = state.gameSession;
+  const hadFocus = gameRootEl.contains(document.activeElement);
   if (!transitionFrom && state.gameTransitionTimer) {
     window.clearTimeout(state.gameTransitionTimer);
     state.gameTransitionTimer = null;
@@ -1810,6 +1715,9 @@ function renderGame(options = {}) {
       </div>
     </div>
   `;
+  if (hadFocus) {
+    gameRootEl.querySelector('.game-stage.is-active .game-button-stack button')?.focus({ preventScroll: true });
+  }
   syncGameBackdropMedia(forceMediaPlayback);
   maybePlayCurrentRoundAudio();
   if (transitionFrom) {
@@ -1959,7 +1867,11 @@ async function bootstrap() {
   updateScrollState();
   window.addEventListener('scroll', updateScrollState, { passive: true });
 
-  openReportPickerEl?.addEventListener('click', openReportPicker);
+  heroEnterEl.addEventListener('click', scrollToContent);
+  siteMarkEl.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.getElementById('top')?.scrollIntoView({ block: 'start' });
+  });
   archiveListEl.addEventListener('click', (event) => {
     const button = event.target.closest('[data-report-id]');
     if (!button) {
@@ -1969,8 +1881,6 @@ async function bootstrap() {
     if (!reportId || reportId === state.currentReportId) {
       return;
     }
-    state.reportPickerOpen = false;
-    renderReportPickerVisibility();
     void loadReport(reportId, { syncHash: state.currentView === 'stats' });
   });
   navTabEls.forEach((element) => {

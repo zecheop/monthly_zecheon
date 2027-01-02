@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090c0f">
   <title>월간 재첩</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gugi&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gugi&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20270102">
 </head>
 <body>
   <header class="site-nav" id="site-nav">
-    <div class="site-nav-inner">
+    <a class="site-mark" href="#top" id="site-mark">월간 재첩</a>
+    <nav class="site-tabs" aria-label="메뉴">
       <button class="nav-link active" id="nav-summary" type="button" data-view-tab="summary">요약</button>
       <button class="nav-link" id="nav-stats" type="button" data-view-tab="stats">통계</button>
       <button class="nav-link" id="nav-game" type="button" data-view-tab="game">게임</button>
-    </div>
+    </nav>
   </header>
 
   <main>
@@ -25,22 +29,18 @@
       <div class="hero-content">
         <h1>월간 재첩</h1>
         <p class="hero-issue hidden" id="hero-issue"></p>
-        <button class="hero-link" id="open-report-picker" type="button">확인하기</button>
       </div>
+      <button class="hero-link" id="hero-enter" type="button">확인하기</button>
     </section>
 
     <section class="content-shell" id="content">
-      <section class="report-picker hidden" id="report-picker">
-        <div class="report-picker-head">
-          <p class="eyebrow">월간 로그</p>
-          <h2>월간 로그 선택</h2>
-        </div>
-        <div class="archive-strip" id="archive-list"></div>
-      </section>
+      <div class="month-bar hidden" id="report-picker" role="group" aria-label="월 선택">
+        <div class="month-strip" id="archive-list"></div>
+      </div>
 
       <div class="status-stack">
-        <div class="loading-panel" id="loading-panel">리포트를 준비하는 중입니다...</div>
-        <div class="error-panel hidden" id="error-panel"></div>
+        <div class="loading-panel" id="loading-panel" role="status">리포트를 준비하는 중입니다...</div>
+        <div class="error-panel hidden" id="error-panel" role="alert"></div>
       </div>
 
       <div class="summary-root hidden" id="summary-root"></div>
@@ -49,6 +49,6 @@
     </section>
   </main>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=20270102"></script>
 </body>
 </html>

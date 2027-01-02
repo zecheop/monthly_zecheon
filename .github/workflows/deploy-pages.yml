@@ -15,24 +15,51 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# 업로드 직후에는 GitHub가 방금 올린 github-pages 파일을 찾지 못할 때가 있다.
+# (https://github.com/actions/deploy-pages/issues/451)
+# 그래서 업로드와 배포를 다른 작업으로 나누고, 배포가 실패하면 기다렸다가 다시 시도한다.
 jobs:
-  deploy:
+  upload:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs
 
+  deploy:
+    needs: upload
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url || steps.third.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        id: first
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before second attempt
+        if: steps.first.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (second attempt)
+        id: second
+        if: steps.first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before third attempt
+        if: steps.second.outcome == 'failure'
+        run: sleep 90
+
+      - name: Deploy to GitHub Pages (third attempt)
+        id: third
+        if: steps.second.outcome == 'failure'
+        uses: actions/deploy-pages@v5
