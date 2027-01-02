@@ -1,18 +1,6 @@
 {
   "reports": [
     {
-      "id": "chzzk-merge-log-임재천-2026-12-20270102-144255.json.gz",
-      "channelName": "임재천",
-      "label": "2026-12",
-      "title": "임재천 2026-12",
-      "subtitle": "2026-12-01 ~ 2026-12-31",
-      "generatedAt": "2027-01-02T14:42:55",
-      "videoCount": 20,
-      "messageCount": 69334,
-      "reportFile": "./data/reports/report-2026-12-20270102144255-7d5eaa2a.json",
-      "wordSearchFile": "./data/word-search/search-2026-12-20270102144255-7d5eaa2a.json"
-    },
-    {
       "id": "chzzk-merge-log-임재천-2027-01-20270101-192930.json.gz",
       "channelName": "임재천",
       "label": "2027-01",
@@ -23,6 +11,18 @@
       "messageCount": 2234,
       "reportFile": "./data/reports/report-2027-01-20270101192930-7d5eaa2a.json",
       "wordSearchFile": "./data/word-search/search-2027-01-20270101192930-7d5eaa2a.json"
+    },
+    {
+      "id": "chzzk-merge-log-임재천-2026-12-20270102-144255.json.gz",
+      "channelName": "임재천",
+      "label": "2026-12",
+      "title": "임재천 2026-12",
+      "subtitle": "2026-12-01 ~ 2026-12-31",
+      "generatedAt": "2027-01-02T14:42:55",
+      "videoCount": 20,
+      "messageCount": 69334,
+      "reportFile": "./data/reports/report-2026-12-20270102144255-7d5eaa2a.json",
+      "wordSearchFile": "./data/word-search/search-2026-12-20270102144255-7d5eaa2a.json"
     },
     {
       "id": "chzzk-merge-log-임재천-2026-11-20261130-110724.json.gz",
@@ -141,7 +141,7 @@
   ],
   "summaryOverview": {
     "referenceStartDate": "2026-03-27",
-    "videoCount": 181,
+    "videoCount": 193,
     "messageCount": 734496,
     "chatSamples": [],
     "callVariants": [

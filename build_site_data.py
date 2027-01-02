@@ -48,6 +48,20 @@ SUPPORTED_VIDEO_SUFFIXES = {".mp4", ".webm", ".mov", ".m4v"}
 PUBLIC_GAME_MIN_COUNT = 120
 CHZZK_LOGO_PATH = IMG_DIR / "chzzk-logo.svg"
 SUMMARY_REFERENCE_START_DATE = "2026-03-27"
+# 다시보기·채팅이 남지 않은 방송까지 캘린더로 보완한 월별 방송 횟수(연간재첩 2026 기준, 합계 191회).
+# 빠진 방송이 나중에 복구돼도 두 번 세지 않도록 더하지 않고 기록된 횟수와 비교해 큰 쪽을 쓴다.
+CONFIRMED_MONTHLY_BROADCAST_COUNTS = {
+    "2026-03": 6,
+    "2026-04": 23,
+    "2026-05": 20,
+    "2026-06": 20,
+    "2026-07": 23,
+    "2026-08": 18,
+    "2026-09": 22,
+    "2026-10": 22,
+    "2026-11": 17,
+    "2026-12": 20,
+}
 SUMMARY_CALL_TERMS = ("곤듀", "재천")
 SUMMARY_EMOTE_RE = re.compile(r"\{:(.+?):\}")
 SUMMARY_CALL_VARIANTS = (
@@ -184,14 +198,17 @@ def list_report_paths() -> list[Path]:
     ensure_log_dir()
     found = [path for path in LOG_DIR.glob("*.json") if path.is_file()]
     found.extend(path for path in LOG_DIR.glob("*.json.gz") if path.is_file())
-    return sorted(
-        set(found),
-        key=lambda path: (
-            parse_datetime(load_payload(path).get("generatedAt")) or datetime.min,
+
+    def sort_key(path: Path) -> tuple[str, datetime, str]:
+        # 지난달 로그를 다시 만들어도 순서가 바뀌지 않도록 생성 시각보다 월을 먼저 본다.
+        payload = load_payload(path)
+        return (
+            normalize_text(payload.get("label")),
+            parse_datetime(payload.get("generatedAt")) or datetime.min,
             path.name,
-        ),
-        reverse=True,
-    )
+        )
+
+    return sorted(set(found), key=sort_key, reverse=True)
 
 
 def split_token_aliases(token: str, token_title: str = "") -> list[str]:
@@ -490,7 +507,10 @@ def build_global_summary_overview(report_paths: list[Path]) -> dict:
         advanced = summary.get("advancedInsights") if isinstance(summary.get("advancedInsights"), dict) else {}
         bucket_minutes = int(advanced.get("bucketMinutes") or 2)
         raw_search_items = build_word_search_items(summary, bucket_minutes)
-        total_video_count += int(summary.get("videoCount") or 0)
+        total_video_count += max(
+            int(summary.get("videoCount") or 0),
+            CONFIRMED_MONTHLY_BROADCAST_COUNTS.get(normalize_text(payload.get("label")), 0),
+        )
         total_message_count += int(summary.get("messageCount") or 0)
         for label in SUMMARY_CALL_TERMS:
             call_counts[label] += build_story_call_count(raw_search_items, label)
